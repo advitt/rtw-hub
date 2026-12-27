@@ -6,7 +6,7 @@ Community content for [Rintawa](https://github.com/martrtr/rintawa). This reposi
 
 ## rtwKit
 
-[Browse the listings](items/martrtr) for all 19 extensions and the Text Roleplay World template from [rtwKit dev cdd3f64](https://github.com/martrtr/rtwKit/tree/cdd3f648eb0bcf07324fd1d8dd19aeb6a629bf35). Each RTW is byte-for-byte the corresponding file from the signed recommended desktop kit. The browser shell has separate Linux and Windows builds.
+[Browse the listings](items/martrtr) for 18 extensions and the Text Roleplay World template from [rtwKit dev cdd3f64](https://github.com/martrtr/rtwKit/tree/cdd3f648eb0bcf07324fd1d8dd19aeb6a629bf35). Each RTW is byte-for-byte the corresponding file from the signed recommended desktop kit. The browser shell has separate Linux and Windows builds.
 
 Update Rintawa Core first. These builds use the [WebSocket and permission APIs in dev](https://github.com/martrtr/rintawa/tree/a52207b1919744ef8eb5f7b31d6004cece572acc). Open **Packages → Hub** to browse screenshots and download a package. Select **Install** to review access for the chosen target.
 
