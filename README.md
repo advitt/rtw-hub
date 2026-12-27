@@ -2,14 +2,7 @@
 
 Community content for [Rintawa](https://github.com/martrtr/rintawa). This repository holds the catalog sources. The [rtw command](https://github.com/martrtr/rtw-cli) builds the catalog used by clients.
 
-| [Afterglow](items/martrtr/afterglow) | [Sea Glass](items/martrtr/sea-glass) |
-| --- | --- |
-| ![Dark plum panels with apricot controls in Packages](items/martrtr/afterglow/preview.webp) | ![Pale mint panels with teal controls in Packages](items/martrtr/sea-glass/preview.webp) |
-| Dark · [Palette](items/martrtr/afterglow/package/theme.json) | Light · [Palette](items/martrtr/sea-glass/package/theme.json) |
-
 [Latest signed index](https://github.com/martrtr/rtw-hub/releases/latest/download/index.json) · [Download files](https://github.com/martrtr/rtw-hub/releases/tag/objects) · [Author skill](skills/rtw-hub/SKILL.md)
-
-The previews show the palettes in a test installation. Installing a theme requires a compatible appearance provider. An RTW import alone does not activate it.
 
 ## rtwKit
 
@@ -58,13 +51,14 @@ Only the final command pushes your branch and opens a pull request. You can also
 
 ## Listing format
 
-A listing's ID is its path relative to `items/`, e.g. `martrtr/afterglow`. Use lowercase letters, digits and hyphens. Start with a letter or digit. Each segment can contain up to 64 characters.
+A listing's ID is its path relative to `items/`, e.g. `martrtr/text-roleplay`. Use lowercase letters, digits and hyphens. Start with a letter or digit. Each segment can contain up to 64 characters.
 
-* `hub.json` uses `format` 1. Include a display name, semantic version, summary, license, tags, changes and an ordered list of preview filenames. See [a complete example](items/martrtr/afterglow/hub.json).
+* `hub.json` uses `format` 1. Include a display name, semantic version, summary, license, tags, changes and an ordered list of preview filenames. See [a complete example](items/martrtr/text-roleplay/hub.json).
 * Choose one package source. A local directory uses `{"directory":"package"}`. A prebuilt file uses `{"file":"package.rtw","digest":"sha256:…"}` with 64 lowercase hexadecimal digits. Both are relative to the listing. Keep prebuilt files under GitHub's regular Git file limit.
 * Each RTW has one content type from `rtw.toml`. Custom content is allowed. Only the matching format owner can interpret it. A World template is a template, never an active World. The catalog provides no runtime grants.
 * Set `platform` to a Rintawa platform ID such as `linux-x86_64` for platform builds. Portable content defaults to `any`.
-* Include up to eight PNG or WebP screenshots beside `hub.json`, at most 4 MiB each and 3840 pixels per edge. Remove personal data before sharing. For background providers, describe the consuming workflow shown.
+* The Hub uses the RTW icon from `package-presentation.json` by default. To override the listing avatar, add `"avatar": "avatar.webp"` to `hub.json`. Use a PNG or WebP up to 256 KiB and 1024 pixels per edge.
+* List up to eight screenshots or short clips in order, e.g. `"previews": ["overview.webp", "demo.webm"]`. Put all media beside `hub.json`. PNG and WebP screenshots can be up to 4 MiB and 3840 pixels per edge. MP4 and WebM clips can be up to 8 MiB each. Check playback in the offline gallery. Remove personal data before sharing. For background providers, describe the consuming workflow shown.
 * When package bytes change, update `changes`. The digest distinguishes rebuilds with the same version. Preserve the publisher, path, content type, platform and extension ID.
 
 ### Color themes
@@ -86,4 +80,4 @@ rtw hub verify snapshot --key hub.pub --source rtw-hub --channel main --minimum 
 
 Clients verify Ed25519 over the decoded bytes of the Base64 `manifest` before reading JSON. Check source, channel and sequence against the highest previously accepted sequence. Each page and asset has a digest, size in bytes and filename. Resolve filenames relative to `https://github.com/martrtr/rtw-hub/releases/download/objects/`. Recheck every file, including previews, before use. A valid signature authenticates the catalog. Review permissions and native code separately.
 
-Content licenses are specified per item. Credit the publisher and link to the listing when using the example themes.
+Content licenses are specified per item. Credit the publisher and link to the original listing.
