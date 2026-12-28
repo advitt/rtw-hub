@@ -78,14 +78,11 @@ jobs:
     permissions:
       contents: write
       pull-requests: read
-    outputs:
-      merged: ${{ steps.merge.outputs.merged }}
     steps:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
       - name: Merge the checked Git tree
-        id: merge
         env:
           GH_TOKEN: ${{ github.token }}
           SUBMISSION: ${{ needs.check.outputs.submission }}
@@ -113,11 +110,10 @@ jobs:
           # The commit directly extends the checked base. The lease rejects any base change.
           git push --force-with-lease="refs/heads/main:$base" origin "$merge:refs/heads/main"
 
-          echo 'merged=true' >> "$GITHUB_OUTPUT"
-
   continue-queue:
     needs: [check, merge]
-    if: needs.merge.outputs.merged == 'true' && needs.check.outputs.more == 'true'
+    # A stale PR can also finish merge successfully without pushing anything.
+    if: needs.merge.result == 'success' && needs.check.outputs.more == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
