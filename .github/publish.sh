@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$1"
 export GH_REPO="$GITHUB_REPOSITORY"
 api="repos/$GH_REPO"
-tag="snapshot-$GITHUB_RUN_NUMBER"
+tag="snapshot-$CATALOG_SEQUENCE"
 current() {
     local head
     head=$(gh api "$api/branches/main" --jq .commit.sha) || exit 1
@@ -40,7 +40,7 @@ done
 
 latest=$(gh api "$api/releases/latest" --jq .tag_name)
 [[ "$latest" =~ ^snapshot-([0-9]+)$ ]]
-if (( GITHUB_RUN_NUMBER < BASH_REMATCH[1] )); then
+if (( CATALOG_SEQUENCE < BASH_REMATCH[1] )); then
     echo "Superseded by $latest"
     exit 0
 fi
@@ -59,5 +59,5 @@ if release=$(gh release view "$tag" --json isDraft,targetCommitish); then
     exit 0
 fi
 gh release create "$tag" index.json --target "$CATALOG_REVISION" --latest \
-    --title "RTW Hub · Snapshot $GITHUB_RUN_NUMBER" \
+    --title "RTW Hub · Snapshot $CATALOG_SEQUENCE" \
     --notes "Signed main catalog for $CATALOG_REVISION. Download the referenced files from the objects release."
