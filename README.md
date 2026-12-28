@@ -20,10 +20,10 @@ Hub statistics are on by default. Downloads and likes can be linked to one publi
 
 New to Git? [Propose a theme](https://github.com/martrtr/rtw-hub/issues/new?template=theme.yml). Paste the colors and attach a screenshot. A maintainer can prepare the listing for review. Use only assets you have permission to publish.
 
-For a pull request, fork this repository, clone your fork and create a topic branch. Download [rtw 0.1.1](https://github.com/martrtr/rtw-cli/releases/tag/v0.1.1) or install the same CLI as CI with Rust 1.98 or later.
+For a pull request, fork this repository, clone your fork and create a topic branch. Install the same CLI as CI with Rust 1.98 or later.
 
 ```sh
-cargo install --locked --git https://github.com/martrtr/rtw-cli --rev fd4d88c38697d66d75404c11dd3431908e89c5c2 rtw-cli
+cargo install --locked --git https://github.com/martrtr/rtw-cli --rev cb0d2a79499506023b8e56a1faddb48d60990283 rtw-cli
 ```
 
 Sign in with GitHub CLI. Register your publisher once with `rtw hub claim`. Use the lowercase publisher printed by that command in place of `luna`.
@@ -57,8 +57,8 @@ A listing's ID is its path relative to `items/`, e.g. `martrtr/text-roleplay`. U
 * Choose one package source. A local directory uses `{"directory":"package"}`. A prebuilt file uses `{"file":"package.rtw","digest":"sha256:…"}` with 64 lowercase hexadecimal digits. Both are relative to the listing. Keep prebuilt files under GitHub's regular Git file limit.
 * Each RTW has one content type from `rtw.toml`. Custom content is allowed. Only the matching format owner can interpret it. A World template is a template, never an active World. The catalog provides no runtime grants.
 * Set `platform` to a Rintawa platform ID such as `linux-x86_64` for platform builds. Portable content defaults to `any`.
-* The Hub uses the RTW icon from `package-presentation.json` by default. To override the listing avatar, add `"avatar": "avatar.webp"` to `hub.json`. Use a PNG or WebP up to 256 KiB and 1024 pixels per edge.
-* List up to eight screenshots or short clips in order, e.g. `"previews": ["overview.webp", "demo.webm"]`. Put all media beside `hub.json`. PNG and WebP screenshots can be up to 4 MiB and 3840 pixels per edge. MP4 and WebM clips can be up to 8 MiB each. Check playback in the offline gallery. Remove personal data before sharing. For background providers, describe the consuming workflow shown.
+* The Hub uses the RTW icon from `package-presentation.json` by default. To override the listing avatar, add `"avatar": "avatar.webp"` to `hub.json`. Use PNG, WebP, GIF or JPEG up to 256 KiB and 1024 pixels per edge.
+* List up to eight screenshots or short clips in order, e.g. `"previews": ["overview.webp", "demo.webm"]`. Put all media beside `hub.json`. PNG, WebP, GIF and JPEG images can be up to 4 MiB and 3840 pixels per edge. MP4 and WebM clips can be up to 8 MiB each. For MP4, H.264 in 4:2:0 is a good option for browser playback. Check playback in the offline gallery. Remove personal data before sharing. For background providers, describe the consuming workflow shown.
 * When package bytes change, update `changes`. The digest distinguishes rebuilds with the same version. Preserve the publisher, path, content type, platform and extension ID.
 
 ### Color themes
