@@ -1,30 +1,36 @@
 {
   "changes": [
-    "В мире уже есть Rinko 0.2.22, Chat, Events и версия Narrative Policy с поддержкой Minecraft. Создайте историю и настройте модель ИИ со структурированными ответами. Повторно устанавливать Rinko не нужно.",
-    "Откройте панель Rinko и выберите версию мода. Для Minecraft Java 1.21.1 нужны Java 21, Fabric Loader 0.16.7+, Fabric API, Byakushiki 0.2.5 и Rinko hug.12 или совместимые версии. Встроенный установщик для Windows скачивает моды отдельно.",
-    "Проверьте запросы доступа при создании мира. Панель запрашивает доступ к GitHub для загрузки релизов и к локальному моду на 127.0.0.1:8765. Войдите в мир Minecraft и выберите бота, чат и персонажа.",
-    "Проверено создание и открытие мира в Rintawa dev.104 с рекомендованным комплектом rtwKit e0dc7c3. Нужна именно его версия Web Runtime. Замена Chat или Narrative Policy в этом мире может отключить игровые действия.",
-    "Основа шаблона — Text Roleplay от martrtr, rtwKit 8def14d с Events. Изменения Chat, Narrative Policy и интеграция Minecraft от advitt. Исходники доступны на https://github.com/advitt/Rinko/tree/360efa8747201635a1aee0d6c72fd387d18871e4/Rinko-rtw",
-    "Исходный код компонентов мира доступен на https://github.com/martrtr/rtwKit/tree/8def14d292b3cefd37b6636950c08eafb36c7453 и Web Runtime на https://github.com/martrtr/rtwKit/tree/e0dc7c342fffafcfb57e79085f3b95e92aedadf3"
+    "В шаблон входят полная версия Rinko 0.2.24, Chat и Narrative Policy с поддержкой Minecraft, Events, AI Provider и переводчик. Проверено на комплекте Ринтавы dev.107. Обновите Ринтаву и Web Runtime перед созданием мира.",
+    "Настройте модель ИИ со структурированными ответами и начните историю. Откройте Rinko, разрешите подключение к игре, войдите в мир Minecraft и выберите чат, персонажа и бота.",
+    "Для установки без приложения выберите папку сборки или mods. Разрешите чтение и изменение файлов в этой папке и её подпапках. Проверьте найденный путь и список замен перед подтверждением. Закройте игру и лаунчер до установки.",
+    "Закройте Minecraft и лаунчер. В панели выберите версию Rinko и скачайте EXE для Windows или JAR для Linux. Откройте скачанный файл вручную. Если свернуть установщик, кнопка в панели вернёт его окно.",
+    "Для игры нужны Java 21, Fabric Loader 0.16.7 или новее, Fabric API, Byakushiki и Rinko. Установщик проверяет загруженные моды и сохраняет заменяемые JAR в rinko-backups.",
+    "Для списка версий и загрузки модов нужны GitHub и Maven Fabric. Игра подключается локально через 127.0.0.1 на порту мода, по умолчанию 8765. Для возврата свёрнутого установщика используется порт 18765.",
+    "Реакции на действия игрока включены по умолчанию и могут отправлять до одного запроса к ИИ за 20 секунд. Их можно отключить в разделе «Дополнительно».",
+    "Исходники Rinko, установщиков и изменений Chat и Narrative Policy https://github.com/advitt/Rinko/tree/def3e7c48bc58c4de809e850119429718f05c5b2/Rinko-rtw",
+    "Основа шаблона и компоненты мира от martrtr https://github.com/martrtr/rtwKit/tree/fc5566e8b3d58702ad111dd8eb95d5af8c0fdce8"
   ],
   "format": 1,
   "license": "GPL-3.0-only",
   "name": "Rinko — Minecraft",
   "package": {
-    "digest": "sha256:86329537ff19d4309aefc3bac9bd525d6b824e086537951022093f82fcf3c6b1",
+    "digest": "sha256:9d1b79dbf9327868b9f18ead498ab6cff22898eb61d95e297a51b354cddf4a94",
     "file": "package.rtw"
   },
   "previews": [
+    "trailer.mp4",
     "world.png",
+    "panel.png",
+    "install.png",
     "picker.png",
-    "panel.png"
+    "active.png"
   ],
-  "summary": "Создайте историю и свяжите персонажа с ботом в Minecraft Java 1.21.1. Rinko уже в мире. Для игры нужны модель ИИ и моды Fabric.",
+  "summary": "Создайте историю и играйте вместе с персонажем чата в Minecraft Java 1.21.1. В шаблон уже входят Rinko, игровые действия и реакции. Установите моды через папку сборки или приложение для Windows и Linux.",
   "tags": [
     "minecraft",
     "rinko",
     "world",
     "roleplay"
   ],
-  "version": "0.2.22"
+  "version": "0.2.24"
 }
